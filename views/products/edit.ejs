@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit <%= product.nome %> - Surfboards Inventory</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/productForm.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="form-header">
+        <h1>Edit Product</h1>
+        <a href="/products/<%= product.id %>" class="btn btn-secondary"
+          >Cancel</a
+        >
+      </div>
+
+      <form action="/products/<%= product.id %>/edit" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nome">Name</label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              value="<%= product.nome %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="preco">Price (R$)</label>
+            <input
+              type="number"
+              id="preco"
+              name="preco"
+              step="0.01"
+              min="0"
+              value="<%= product.preco %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="volume">Volume (L)</label>
+            <input
+              type="number"
+              id="volume"
+              name="volume"
+              step="0.01"
+              min="0"
+              value="<%= product.volume %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="altura">Height (inches)</label>
+            <input
+              type="number"
+              id="altura"
+              name="altura"
+              step="0.01"
+              min="0"
+              value="<%= product.altura %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="largura">Width (inches)</label>
+            <input
+              type="number"
+              id="largura"
+              name="largura"
+              step="0.01"
+              min="0"
+              value="<%= product.largura %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="espessura">Thickness (inches)</label>
+            <input
+              type="number"
+              id="espessura"
+              name="espessura"
+              step="0.01"
+              min="0"
+              value="<%= product.espessura %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="quantidade">Quantity</label>
+            <input
+              type="number"
+              id="quantidade"
+              name="quantidade"
+              min="0"
+              value="<%= product.quantidade %>"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="imagem_url">Image URL</label>
+            <input
+              type="text"
+              id="imagem_url"
+              name="imagem_url"
+              value="<%= product.imagem_url || '' %>"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Tags</label>
+            <div class="tags-checkboxes">
+              <% allTags.forEach(tag => { %>
+              <label class="tag-checkbox">
+                <input type="checkbox" name="tagsExisting" value="<%= tag.nome
+                %>" <%= (product.tags || []).includes(tag.nome) ? 'checked' : ''
+                %> />
+                <span><%= tag.nome %></span>
+              </label>
+              <% }) %>
+            </div>
+            <label for="newTags">Add new tags (comma-separated)</label>
+            <input
+              type="text"
+              id="newTags"
+              name="newTags"
+              placeholder="e.g., Performance, Epóxi, Carbono"
+            />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Save changes</button>
+          <a href="/products/<%= product.id %>" class="btn btn-secondary"
+            >Cancel</a
+          >
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

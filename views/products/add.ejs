@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Product - Surfboards Inventory</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/productForm.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="form-header">
+        <h1>Add New Product</h1>
+        <a href="/products" class="btn btn-secondary">Cancel</a>
+      </div>
+
+      <form action="/products/add" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nome">Name *</label>
+          <div class="form-group">
+            <label>Tags</label>
+            <div class="tags-checkboxes">
+              <% allTags.forEach(tag => { %>
+                <label class="tag-checkbox">
+                  <input
+                    type="checkbox"
+                    name="tagsExisting"
+                    value="<%= tag.nome %>"
+                  />
+                  <span><%= tag.nome %></span>
+                </label>
+              <% }) %>
+            </div>
+            <label for="newTags">Add new tags (comma-separated)</label>
+            <input
+              type="text"
+              id="newTags"
+              name="newTags"
+              placeholder="e.g., Performance, Epóxi, Carbono"
+            />
+          </div>
+                type="text"
+                id="tags"
+                name="tags"
+                placeholder="e.g., Performance, Epóxi, Carbono"
+              />
+            </div>
+            <select id="marca_id" name="marca_id" required>
+              <option value="">Select a brand...</option>
+              <% marcas.forEach(marca => { %>
+              <option value="<%= marca.id %>"><%= marca.nome %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tipo_id">Type *</label>
+            <select id="tipo_id" name="tipo_id" required>
+              <option value="">Select a type...</option>
+              <% tipos.forEach(tipo => { %>
+              <option value="<%= tipo.id %>"><%= tipo.nome %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="preco">Price (R$) *</label>
+            <input
+              type="number"
+              id="preco"
+              name="preco"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="volume">Volume (L) *</label>
+            <input
+              type="number"
+              id="volume"
+              name="volume"
+              step="1"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="altura">Height (inches) *</label>
+            <input
+              type="number"
+              id="altura"
+              name="altura"
+              step="1"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="largura">Width (inches) *</label>
+            <input
+              type="number"
+              id="largura"
+              name="largura"
+              step="1"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="espessura">Thickness (inches) *</label>
+            <input
+              type="number"
+              id="espessura"
+              name="espessura"
+              step="1"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="quantidade">Quantity *</label>
+            <input
+              type="number"
+              id="quantidade"
+              name="quantidade"
+              min="0"
+              value="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="imagem_url">Image URL</label>
+            <input type="text" id="imagem_url" name="imagem_url" />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Create Product</button>
+          <a href="/products" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="home-container">
+      <section class="hero-section">
+        <h1>Welcome to Surfboards Inventory</h1>
+        <p class="hero-description">
+          Manage your surfboard collection with ease. Browse products, organize
+          by categories, and keep track of your inventory all in one place.
+        </p>
+      </section>
+
+      <section class="action-cards">
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <h2>Products</h2>
+          <p>
+            View and manage all your surfboard products. Add new items, edit
+            details, or remove products from your inventory.
+          </p>
+          <a href="/products" class="btn btn-primary">View Products</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏷️</div>
+          <h2>Categories</h2>
+          <p>
+            Organize your products by categories. Create new categories to keep
+            your inventory well structured.
+          </p>
+          <a href="/categories" class="btn btn-secondary">View Categories</a>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="stat-item">
+          <h3>Easy Management</h3>
+          <p>
+            Simple and intuitive interface for managing your surfboard inventory
+          </p>
+        </div>
+        <div class="stat-item">
+          <h3>Organized</h3>
+          <p>
+            Keep everything organized with categories and detailed product
+            information
+          </p>
+        </div>
+        <div class="stat-item">
+          <h3>Quick Access</h3>
+          <p>Find what you need quickly with our streamlined navigation</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<a href="/products/<%= product.id %>" class="product-card-link">
+  <div class="product-card">
+    <h2><%= product.nome %></h2>
+
+    <div class="product-info">
+      <p><strong>Marca:</strong> <%= product.marca %></p>
+      <p><strong>Tipo:</strong> <%= product.tipo %></p>
+      <p class="product-price">R$ <%= product.preco %></p>
+
+      <p class="product-dimensions">
+        <%= product.altura %> x <%= product.largura %> x <%= product.espessura
+        %> – <%= product.volume %>L
+      </p>
+    </div>
+
+    <% if (product.photo) { %>
+    <div class="product-image-container">
+      <img
+        src="<%= product.photo %>"
+        alt="<%= product.nome %>"
+        class="product-image"
+      />
+    </div>
+    <% } %>
+  </div>
+</a>
+<!-- End of views/partials/productCard.ejs -->

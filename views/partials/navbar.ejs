@@ -1,0 +1,16 @@
+<!-- views/partials/header.ejs -->
+<header>
+  <a href="/" class="logo"><h2>Surfboards Inventory</h2></a>
+
+  <nav>
+    <a href="/products">Products</a>
+    <a href="/categories">Categories</a>
+    <a href="/products/add">Add Product</a>
+  </nav>
+  <form action="/products" method="GET">
+    <input type="text" name="searched" placeholder="Search products..." />
+    <button type="submit">Search</button>
+  </form>
+  <hr />
+</header>
+<!-- End of views/partials/header.ejs -->

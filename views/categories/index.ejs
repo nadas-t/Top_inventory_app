@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories - Surfboards Inventory</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/categories.css" />
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+
+    <div class="categories-container">
+      <div class="categories-header">
+        <h1>Browse by Category</h1>
+        <p>Explore our surfboards by popular categories</p>
+      </div>
+
+      <div class="categories-grid">
+        <a href="/products?searched=shortboard" class="category-card">
+          <span class="category-icon">🏄</span>
+          <h2 class="category-name">Shortboard</h2>
+          <p class="category-description">
+            High-performance boards for aggressive surfing and critical
+            maneuvers
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=longboard" class="category-card">
+          <span class="category-icon">🏄‍♂️</span>
+          <h2 class="category-name">Longboard</h2>
+          <p class="category-description">
+            Classic boards over 9 feet, perfect for smooth riding and style
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=fish" class="category-card">
+          <span class="category-icon">🐟</span>
+          <h2 class="category-name">Fish</h2>
+          <p class="category-description">
+            Wide and short boards ideal for smaller, mushier waves
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=funboard" class="category-card">
+          <span class="category-icon">🌊</span>
+          <h2 class="category-name">Funboard</h2>
+          <p class="category-description">
+            Versatile mid-length boards, easy to paddle and stable
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=gun" class="category-card">
+          <span class="category-icon">⚡</span>
+          <h2 class="category-name">Gun</h2>
+          <p class="category-description">
+            Specialized boards designed for big wave surfing
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=mid-length" class="category-card">
+          <span class="category-icon">🎯</span>
+          <h2 class="category-name">Mid-Length</h2>
+          <p class="category-description">
+            Perfect balance between shortboard and longboard versatility
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=pyzel" class="category-card">
+          <span class="category-icon">⭐</span>
+          <h2 class="category-name">Pyzel</h2>
+          <p class="category-description">
+            Premium boards from renowned shaper John Pyzel
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+
+        <a href="/products?searched=lost" class="category-card">
+          <span class="category-icon">🔥</span>
+          <h2 class="category-name">Lost</h2>
+          <p class="category-description">
+            Innovative designs from Matt Biolos and Lost Surfboards
+          </p>
+          <span class="category-count">View Products</span>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

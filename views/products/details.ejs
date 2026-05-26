@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= product.nome %> - Surfboards Inventory</title>
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/productDetails.css" />
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+
+    <a href="/products" class="back-button"> ← Back to Products </a>
+
+    <div class="details-container">
+      <div class="product-details-grid">
+        <!-- Image Section -->
+        <div class="product-image-section">
+          <% if (product.imagem_url) { %>
+          <img
+            src="<%= product.imagem_url %>"
+            alt="<%= product.nome %>"
+            class="product-main-image"
+          />
+          <% } else { %>
+          <div class="no-image-placeholder">🏄</div>
+          <% } %>
+        </div>
+
+        <!-- Info Section -->
+        <div class="product-info-section">
+          <div>
+            <h1 class="product-title"><%= product.nome %></h1>
+            <p class="product-price">R$ <%= product.preco %></p>
+
+            <div class="product-brand-type">
+              <span class="badge badge-brand"><%= product.marca %></span>
+              <span class="badge badge-type"><%= product.tipo %></span>
+            </div>
+          </div>
+
+          <!-- Specifications -->
+          <div class="product-specs">
+            <h3>📏 Specifications</h3>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Height</span>
+                <span class="spec-value"><%= product.altura %></span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Width</span>
+                <span class="spec-value"><%= product.largura %>"</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Thickness</span>
+                <span class="spec-value"><%= product.espessura %>"</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Volume</span>
+                <span class="spec-value"><%= product.volume %>L</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">In Stock</span>
+                <span
+                  class="spec-value quantity-badge <%= product.quantidade > 0 ? 'in-stock' : 'out-of-stock' %>"
+                  ><%= product.quantidade %></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <% if (product.tipo_descricao) { %>
+          <div class="product-description">
+            <h3>📝 About this type</h3>
+            <p><%= product.tipo_descricao %></p>
+          </div>
+          <% } %>
+
+          <!-- Tags -->
+          <% if (product.tags && product.tags.length > 0 && product.tags[0]) {
+          %>
+          <div class="product-tags">
+            <h3>🏷️ Tags</h3>
+            <% product.tags.forEach(tag => { %>
+            <span class="tag"><%= tag %></span>
+            <% }) %>
+          </div>
+          <% } %>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <a href="/products/<%= product.id %>/edit" class="btn btn-primary">
+              Edit Product
+            </a>
+            <a href="/products" class="btn btn-secondary"> Back to List </a>
+            <form
+              action="/products/<%= product.id %>/delete"
+              method="POST"
+              onsubmit="return confirm('Delete this board? This cannot be undone.');"
+            >
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
