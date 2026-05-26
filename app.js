@@ -16,6 +16,10 @@ app.use(express.urlencoded({ extended: true })); // Para ler dados de formulári
 app.use(express.static(path.join(__dirname, "public"))); // Para ficheiros CSS/Imagens
 
 // 3. Definir as Rotas
+const sitemapHandler = require("./routes/sitemapRouter");
+
+app.get("/sitemap.xml", sitemapHandler);
+
 app.use("/", indexRouter);
 app.use("/products", productsRouter);
 app.use("/categories", categoriesRouter);
